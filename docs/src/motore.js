@@ -67,7 +67,7 @@ async function attestato(){
   t(T(...GIOCO.fine.titolo),'112px G',R,108);y+=4;t(T(...GIOCO.nome),'60px FS',N,72);y+=16;t('❦','56px F',R,92);
   t(T('Si certifica che il gruppo','This certifies that'),'italic 50px F',N,112);let q=108;c.font=q+'px G';while(q>44&&c.measureText(S.nome).width>770){q-=4;c.font=q+'px G'}c.fillStyle=R;c.fillText(S.nome,540,y);y+=88;
   t(T(...GIOCO.fine.frase),'italic 49px F',N,60);y+=26;
-  c.fillStyle=R;c.beginPath();const bx=130,by=y-22,bw=820,bh=276;c.roundRect?c.roundRect(bx,by,bw,bh,26):c.rect(bx,by,bw,bh);c.fill();y+=52;t(T('Mostrate questa immagine quando venite a giocare: tutto il gruppo riceverà un piccolo gadget!','Show this picture when you come to play: the whole group will receive a small gift!'),'52px F','#fff3da',66);
+  c.fillStyle=R;c.beginPath();const bx=130,by=y-22,bw=820,bh=250;c.roundRect?c.roundRect(bx,by,bw,bh,26):c.rect(bx,by,bw,bh);c.fill();y+=52;t(T('Mostrate questa immagine quando venite a giocare: tutto il gruppo riceverà un piccolo gadget!','Show this picture when you come to play: the whole group will receive a small gift!'),'52px F','#fff3da',66);
   c.drawImage(si,694,1412,258,258);c.textAlign='left';c.fillStyle=N;c.font='40px F';const m=Math.max(1,Math.round(S.t/60));
   [[T('Data','Date'),dataT(S.fatto)],[T('Tempo','Time'),m+' min'],[T('Codice','Code'),codice()]].forEach((r,i)=>{c.font='italic 38px F';c.fillText(r[0]+':',140,1506+i*58);c.font='42px FS';c.fillText(r[1],140+(L==='it'?142:112),1506+i*58)});
   c.textAlign='center';c.fillStyle='#ffe2a0';c.font='52px F';c.shadowColor='#000';c.shadowBlur=14;c.fillText('emporiumescape.com',540,1820);return k}
