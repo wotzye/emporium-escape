@@ -23,14 +23,14 @@ const vibra=x=>{try{navigator.vibrate&&navigator.vibrate(x)}catch(e){}};
 const app=$('#app');let scena,campo,pulisci=[];
 function misura(){if(!scena)return;const w=app.clientWidth,h=app.clientHeight,W=Math.max(w,h*.6);scena.style.width=W+'px'}
 addEventListener('resize',misura);
-function sfondo(n,buia){const v=scena;scena=el(`<div class="scena${buia?' buia':''}"><img src="../img/${n}.webp?04f86d" alt=""></div>`);app.prepend(scena);misura();if(v){v.style.opacity=0;setTimeout(()=>v.remove(),800)}return scena}
+function sfondo(n,buia){const v=scena;scena=el(`<div class="scena${buia?' buia':''}"><img src="../img/${n}.webp?585d27" alt=""></div>`);app.prepend(scena);misura();if(v){v.style.opacity=0;setTimeout(()=>v.remove(),800)}return scena}
 function toast(t,ms=2600){$('.toast')?.remove();const e=el(`<div class="toast" role="status">${t}</div>`);app.append(e);setTimeout(()=>e.remove(),ms)}
 function no(e,t){suona('no',.8);vibra(60);if(e){e.classList.remove('scossa');void e.offsetWidth;e.classList.add('scossa')}t&&toast(t)}
 function foglio(h,bott=T('Avanti','Next')){return new Promise(r=>{const d=el(`<div class="dlg"><div class="foglio">${h}<div class="riga">${[].concat(bott).map((b,i)=>`<button class="b${i?' s':''}" data-i="${i}">${b}</button>`).join('')}</div></div></div>`);app.append(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;audio();suona('click',.6);const v=$('input',d)?.value;d.remove();r(v!==undefined?[+b.dataset.i,v]:+b.dataset.i)})})}
 const ORN='<div class="orn">❦</div>';
 function testata(){
   $('.alto')?.remove();const n=GIOCO.prove.length,p=GIOCO.prove[S.p];
-  const a=el(`<div class="alto"><img src="../img/logo.webp?04f86d" alt="Emporium Escape"><div class="t">${T(...p.titolo)}<small>${T('Prova','Trial')} ${S.p+1} ${T('di','of')} ${n}</small></div><button id="ai"></button><button id="su" aria-label="${T('Suono','Sound')}">${muto?'🔇':'🔊'}</button></div>`);
+  const a=el(`<div class="alto"><img src="../img/logo.webp?585d27" alt="Emporium Escape"><div class="t">${T(...p.titolo)}<small>${T('Prova','Trial')} ${S.p+1} ${T('di','of')} ${n}</small></div><button id="ai"></button><button id="su" aria-label="${T('Suono','Sound')}">${muto?'🔇':'🔊'}</button></div>`);
   app.append(a);const ai=$('#ai',a),agg=()=>{ai.textContent=`${T('Aiuto','Hint')} ${3-S.a}`;ai.disabled=!p.aiuto||(S.a>=3&&!S.ad[S.p])};agg();
   ai.onclick=async()=>{const h=`<h2>${T('Aiuto','Hint')}</h2><p>${T(...(p.aiuto))}</p>`;
     if(!S.ad[S.p]){const k=3-S.a;if(await foglio(`<h2>${T('Usare un aiuto?','Use a hint?')}</h2><p>${k===1?T('È <b>l’ultimo</b> che avete.','It is <b>the last one</b> you have.'):T(`Ve ne restano <b>${k}</b> per tutto il gioco.`,`You have <b>${k}</b> left for the whole game.`)}</p>`,[T('Sì','Yes'),'No']))return;S.a++;S.ad[S.p]=1;salva();agg()}
@@ -58,7 +58,7 @@ const carica=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=
 function spezza(c,t,w){const o=[];let l='';for(const p of t.split(' ')){const n=l?l+' '+p:p;if(c.measureText(n).width>w&&l){o.push(l);l=p}else l=n}o.push(l);return o}
 async function attestato(){
   await Promise.all(['60px G','60px F','italic 60px F','60px FS','60px AM'].map(f=>document.fonts.load(f,'Aà')));
-  const [sf,ca,si,lo]=await Promise.all([GIOCO.fine.fondo,'carta','sigillo','logo'].map(n=>carica('../img/'+n+'.webp?04f86d')));
+  const [sf,ca,si,lo]=await Promise.all([GIOCO.fine.fondo,'carta','sigillo','logo'].map(n=>carica('../img/'+n+'.webp?585d27')));
   const k=document.createElement('canvas');k.width=1080;k.height=1920;const c=k.getContext('2d');
   c.drawImage(sf,0,40*sf.height/1400,sf.width,sf.width*16/9>sf.height?sf.height-40*sf.height/1400:sf.width*16/9,0,0,1080,1920);
   c.fillStyle='#05040b88';c.fillRect(0,0,1080,1920);c.textAlign='center';
@@ -83,7 +83,7 @@ async function fine(){
 // ---- inizio
 async function inizio(){
   document.documentElement.lang=L;sfondo(GIOCO.fondo);if(!$('.velo'))app.append(el('<div class="velo"></div>'));if(S.fatto)return fine();
-  const rip=S.p>0;const p=foglio(`<div class="ins"><img src="../img/logo.webp?04f86d" alt=""><span>Emporium<br>Escape</span></div><div class="lingue"><button data-l="it" class="${L==='it'?'on':''}">Italiano</button><button data-l="en" class="${L==='en'?'on':''}">English</button></div><h1>${T(...GIOCO.titolo)}</h1><h2>${T(...GIOCO.nome)}</h2>${rip?`<p>${T('Avevate già cominciato. Riprendiamo da dove eravate?','You had already started. Shall we carry on from there?')}</p>`:T(...GIOCO.intro)}`,rip?[T('Riprendi','Carry on'),T('Da capo','Restart')]:T('Entriamo nel gioco','Let’s play'));
+  const rip=S.p>0;const p=foglio(`<div class="ins"><img src="../img/logo.webp?585d27" alt=""><span>Emporium<br>Escape</span></div><div class="lingue"><button data-l="it" class="${L==='it'?'on':''}">Italiano</button><button data-l="en" class="${L==='en'?'on':''}">English</button></div><h1>${T(...GIOCO.titolo)}</h1><h2>${T(...GIOCO.nome)}</h2>${rip?`<p>${T('Avevate già cominciato. Riprendiamo da dove eravate?','You had already started. Shall we carry on from there?')}</p>`:T(...GIOCO.intro)}`,rip?[T('Riprendi','Carry on'),T('Da capo','Restart')]:T('Entriamo nel gioco','Let’s play'));
   $$('.lingue button').forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.l===L)return;L=b.dataset.l;$('.dlg').remove();inizio()});
   if(await p===1){S=nuovo();salva()}
   gioca()}
