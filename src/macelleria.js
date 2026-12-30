@@ -2,7 +2,7 @@ const PT=PUNTI;// punti misurati sulle scene
 const perc=p=>`left:${(p[0]*100).toFixed(2)}%;top:${((1-p[1])*100).toFixed(2)}%`;
 const NASTRI=[['rosso','red',0],['blu','blue',218],['verde','green',130],['giallo','yellow',48]];
 const pacco=(h)=>`<img src="../img/pacco${h}.webp" alt="">`;
-const GIOCO={sigla:'PM',fondo:'m5',nome:['Premiata Macelleria','Premiata Macelleria'],titolo:['Il fascicolo Bruno','The Bruno File'],
+const GIOCO={app:['odd'],sigla:'PM',fondo:'m5',nome:['Premiata Macelleria','Premiata Macelleria'],titolo:['Il fascicolo Bruno','The Bruno File'],
 intro:[`<p>Benvenuti all’Emporio. Noi recuperiamo <b>oggetti maledetti</b>. Il prossimo si trova nella macelleria di Bruno.</p><p>Regola numero uno: là dentro <b>nessuno entra se non lo accompagniamo noi</b>.</p><p>Prima della vostra visita vi mettiamo alla prova. Una notte sola, un fascicolo da chiudere. E si lavora da fuori.</p><p class="n">6 prove, meno di 10 minuti, 3 aiuti in tutto. Meglio con il volume acceso.</p>`,
 `<p>Welcome to the Emporium. We recover <b>cursed objects</b>. The next one is inside Bruno’s butcher shop.</p><p>Rule number one: <b>nobody goes in there unless we take them</b>.</p><p>Before your visit, we want to test you. One night, one file to close. And you work from the outside.</p><p class="n">6 trials, under 10 minutes, 3 hints in all. Better with the sound on.</p>`],
 prove:[

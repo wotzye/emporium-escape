@@ -1,5 +1,5 @@
 const PEZZI=PEZZIDATI;// forme e soluzione
-const GIOCO={sigla:'VS',fondo:'v1',nome:['Valigia dei Sogni','Suitcase of Dreams'],titolo:['La prima notte','The First Night'],
+const GIOCO={app:['odd','lumaca'],sigla:'VS',fondo:'v1',nome:['Valigia dei Sogni','Suitcase of Dreams'],titolo:['La prima notte','The First Night'],
 intro:['<p>Il valigiaio del paese non aveva <b>mai sognato</b> in vita sua. Poi un mercante gli ha venduto un oggetto speciale.</p><p>Questa è la sua prima notte. Il primo sogno è appena cominciato, e <b>voi ci siete dentro</b>.</p><p>Per uscirne prima dell’alba dovete aiutarlo a preparare la valigia.</p><p class="n">6 prove, meno di 10 minuti, 3 aiuti in tutto. Meglio con il volume acceso.</p>','<p>The village suitcase maker had <b>never dreamed</b> in his life. Then a merchant sold him a special object.</p><p>This is his first night. His first dream has just begun, and <b>you are inside it</b>.</p><p>To get out before dawn, you must help him pack his suitcase.</p><p class="n">6 trials, under 10 minutes, 3 hints in all. Better with the sound on.</p>'],
 prove:[
 {titolo:['La ninna nanna','The lullaby'],fondo:'v1',buia:1,
