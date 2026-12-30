@@ -23,14 +23,14 @@ const vibra=x=>{try{navigator.vibrate&&navigator.vibrate(x)}catch(e){}};
 const app=$('#app');let scena,campo,pulisci=[];
 function misura(){if(!scena)return;const w=app.clientWidth,h=app.clientHeight,W=Math.max(w,h*.6);scena.style.width=W+'px'}
 addEventListener('resize',misura);
-function sfondo(n,buia){const v=scena;scena=el(`<div class="scena${buia?' buia':''}"><img src="../img/${n}.webp" alt=""></div>`);app.prepend(scena);misura();if(v){v.style.opacity=0;setTimeout(()=>v.remove(),800)}return scena}
+function sfondo(n,buia){const v=scena;scena=el(`<div class="scena${buia?' buia':''}"><img src="../img/${n}.webp?04f86d" alt=""></div>`);app.prepend(scena);misura();if(v){v.style.opacity=0;setTimeout(()=>v.remove(),800)}return scena}
 function toast(t,ms=2600){$('.toast')?.remove();const e=el(`<div class="toast" role="status">${t}</div>`);app.append(e);setTimeout(()=>e.remove(),ms)}
 function no(e,t){suona('no',.8);vibra(60);if(e){e.classList.remove('scossa');void e.offsetWidth;e.classList.add('scossa')}t&&toast(t)}
 function foglio(h,bott=T('Avanti','Next')){return new Promise(r=>{const d=el(`<div class="dlg"><div class="foglio">${h}<div class="riga">${[].concat(bott).map((b,i)=>`<button class="b${i?' s':''}" data-i="${i}">${b}</button>`).join('')}</div></div></div>`);app.append(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;audio();suona('click',.6);const v=$('input',d)?.value;d.remove();r(v!==undefined?[+b.dataset.i,v]:+b.dataset.i)})})}
 const ORN='<div class="orn">❦</div>';
 function testata(){
   $('.alto')?.remove();const n=GIOCO.prove.length,p=GIOCO.prove[S.p];
-  const a=el(`<div class="alto"><div class="t">${T(...p.titolo)}<small>${T('Prova','Trial')} ${S.p+1} ${T('di','of')} ${n}</small></div><button id="ai"></button><button id="su" aria-label="${T('Suono','Sound')}">${muto?'🔇':'🔊'}</button></div>`);
+  const a=el(`<div class="alto"><img src="../img/logo.webp?04f86d" alt="Emporium Escape"><div class="t">${T(...p.titolo)}<small>${T('Prova','Trial')} ${S.p+1} ${T('di','of')} ${n}</small></div><button id="ai"></button><button id="su" aria-label="${T('Suono','Sound')}">${muto?'🔇':'🔊'}</button></div>`);
   app.append(a);const ai=$('#ai',a),agg=()=>{ai.textContent=`${T('Aiuto','Hint')} ${3-S.a}`;ai.disabled=!p.aiuto||(S.a>=3&&!S.ad[S.p])};agg();
   ai.onclick=async()=>{const h=`<h2>${T('Aiuto','Hint')}</h2><p>${T(...(p.aiuto))}</p>`;
     if(!S.ad[S.p]){const k=3-S.a;if(await foglio(`<h2>${T('Usare un aiuto?','Use a hint?')}</h2><p>${k===1?T('È <b>l’ultimo</b> che avete.','It is <b>the last one</b> you have.'):T(`Ve ne restano <b>${k}</b> per tutto il gioco.`,`You have <b>${k}</b> left for the whole game.`)}</p>`,[T('Sì','Yes'),'No']))return;S.a++;S.ad[S.p]=1;salva();agg()}
@@ -57,12 +57,12 @@ function codice(){const d=new Date(S.fatto),g=String(d.getDate()).padStart(2,'0'
 const carica=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
 function spezza(c,t,w){const o=[];let l='';for(const p of t.split(' ')){const n=l?l+' '+p:p;if(c.measureText(n).width>w&&l){o.push(l);l=p}else l=n}o.push(l);return o}
 async function attestato(){
-  await Promise.all(['60px G','60px F','italic 60px F','60px FS'].map(f=>document.fonts.load(f,'Aà')));
-  const [sf,ca,si]=await Promise.all([GIOCO.fine.fondo,'carta','sigillo'].map(n=>carica('../img/'+n+'.webp')));
+  await Promise.all(['60px G','60px F','italic 60px F','60px FS','60px AM'].map(f=>document.fonts.load(f,'Aà')));
+  const [sf,ca,si,lo]=await Promise.all([GIOCO.fine.fondo,'carta','sigillo','logo'].map(n=>carica('../img/'+n+'.webp?04f86d')));
   const k=document.createElement('canvas');k.width=1080;k.height=1920;const c=k.getContext('2d');
   c.drawImage(sf,0,40*sf.height/1400,sf.width,sf.width*16/9>sf.height?sf.height-40*sf.height/1400:sf.width*16/9,0,0,1080,1920);
   c.fillStyle='#05040b88';c.fillRect(0,0,1080,1920);c.textAlign='center';
-  c.shadowColor='#000';c.shadowBlur=18;c.fillStyle='#ffe2a0';c.font='86px G';c.fillText('Emporium Escape',540,150);c.shadowBlur=40;c.drawImage(ca,60,215,960,1500);c.shadowBlur=0;
+  c.shadowColor='#000';c.shadowBlur=18;c.font='74px AM';const tw=c.measureText('EMPORIUM ESCAPE').width,lx=540-(tw+202)/2;c.drawImage(lo,lx,24,172,172);c.fillStyle='#fff';c.textAlign='left';c.fillText('EMPORIUM ESCAPE',lx+202,137);c.textAlign='center';c.shadowBlur=40;c.drawImage(ca,60,215,960,1500);c.shadowBlur=0;
   const R='#7d0d14',N='#2a1509';let y=400;const t=(s,f,col,h)=>{c.font=f;c.fillStyle=col;for(const r of spezza(c,s,770)){c.fillText(r,540,y);y+=h}};
   t(T(...GIOCO.fine.titolo),'112px G',R,108);y+=4;t(T(...GIOCO.nome),'60px FS',N,72);y+=16;t('❦','56px F',R,92);
   t(T('Si certifica che il gruppo','This certifies that'),'italic 50px F',N,112);let q=108;c.font=q+'px G';while(q>44&&c.measureText(S.nome).width>770){q-=4;c.font=q+'px G'}c.fillStyle=R;c.fillText(S.nome,540,y);y+=88;
@@ -83,7 +83,7 @@ async function fine(){
 // ---- inizio
 async function inizio(){
   document.documentElement.lang=L;sfondo(GIOCO.fondo);if(!$('.velo'))app.append(el('<div class="velo"></div>'));if(S.fatto)return fine();
-  const rip=S.p>0;const p=foglio(`<div class="lingue"><button data-l="it" class="${L==='it'?'on':''}">Italiano</button><button data-l="en" class="${L==='en'?'on':''}">English</button></div><h1>${T(...GIOCO.titolo)}</h1><h2>${T(...GIOCO.nome)}</h2>${rip?`<p>${T('Avevate già cominciato. Riprendiamo da dove eravate?','You had already started. Shall we carry on from there?')}</p>`:T(...GIOCO.intro)}`,rip?[T('Riprendi','Carry on'),T('Da capo','Restart')]:T('Entriamo nel gioco','Let’s play'));
+  const rip=S.p>0;const p=foglio(`<div class="ins"><img src="../img/logo.webp?04f86d" alt=""><span>Emporium<br>Escape</span></div><div class="lingue"><button data-l="it" class="${L==='it'?'on':''}">Italiano</button><button data-l="en" class="${L==='en'?'on':''}">English</button></div><h1>${T(...GIOCO.titolo)}</h1><h2>${T(...GIOCO.nome)}</h2>${rip?`<p>${T('Avevate già cominciato. Riprendiamo da dove eravate?','You had already started. Shall we carry on from there?')}</p>`:T(...GIOCO.intro)}`,rip?[T('Riprendi','Carry on'),T('Da capo','Restart')]:T('Entriamo nel gioco','Let’s play'));
   $$('.lingue button').forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.l===L)return;L=b.dataset.l;$('.dlg').remove();inizio()});
   if(await p===1){S=nuovo();salva()}
   gioca()}
